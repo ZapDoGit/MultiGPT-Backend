@@ -39,3 +39,4 @@ out/
 ### Restante ###
 .env
 /infra/volumes
+*.pem
