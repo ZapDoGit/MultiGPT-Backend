@@ -2,8 +2,8 @@ package dev.zapdogit.multigpt.service;
 
 import dev.zapdogit.multigpt.dto.ChatRequest;
 import lombok.RequiredArgsConstructor;
-import org.springframework.ai.azure.openai.AzureOpenAiChatOptions;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 
@@ -19,8 +19,8 @@ public class ChatService {
                 .system("Você é um assistente útil e objetivo.")
                 .user(request.message())
                 .options(
-                    AzureOpenAiChatOptions.builder()
-                        .deploymentName("gpt-5.2")
+                    OpenAiChatOptions.builder()
+                        .model(request.model())
                         .build()
                 )
                 .stream()
