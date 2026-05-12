@@ -17,11 +17,6 @@ public class ChatController {
 
     private final ChatService chatService;
 
-    @PostMapping(produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public Flux<String> chat(@RequestBody ChatRequest request) {
-        return chatService.chat(request.message());
-    }
-
     @PostMapping(
             value = "/stream",
             produces = MediaType.TEXT_EVENT_STREAM_VALUE

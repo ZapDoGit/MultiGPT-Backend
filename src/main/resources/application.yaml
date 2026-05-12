@@ -1,12 +1,12 @@
 spring:
   application:
     name: MultiGPT-Backend
+  # Database
   datasource:
     url: jdbc:mariadb://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:multigpt}
     username: ${DB_USER:root}
     password: ${DB_PASS:root}
     driver-class-name: org.mariadb.jdbc.Driver
-
     jpa:
       hibernate:
         ddl-auto: none
@@ -14,3 +14,15 @@ spring:
       properties:
         hibernate:
           format_sql: false
+  # AI
+  ai:
+    azure:
+      openai:
+        endpoint: ${AZURE_OPENAI_ENDPOINT:https://<nome-do-recurso>.openai.azure.com/}
+        api-key: ${APIM_API_KEY:<apim-api-key>}
+
+# Custom properties
+multigpt:
+  apim:
+    desenvol: ${APIM_DESENVOL:true}
+    usuario: ${APIM_USUARIO:<seu-usuario-apim>}

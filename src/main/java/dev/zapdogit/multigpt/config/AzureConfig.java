@@ -1,36 +1,27 @@
 package dev.zapdogit.multigpt.config;
 
-import com.azure.core.credential.TokenRequestContext;
-import com.azure.identity.DefaultAzureCredentialBuilder;
+import com.azure.core.credential.AzureKeyCredential;
+import com.azure.core.http.HttpHeaderName;
 import org.springframework.ai.azure.openai.AzureOpenAiChatOptions;
 import org.springframework.ai.model.azure.openai.autoconfigure.AzureOpenAIClientBuilderCustomizer;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpHeaders;
-import org.springframework.web.reactive.function.client.WebClient;
 
 @Configuration
 public class AzureConfig {
 
-    @Bean
-    public WebClient openAiWebClient() {
+    @Value("${spring.ai.azure.openai.endpoint}")
+    private String apimEndpoint;
 
-        String token = new DefaultAzureCredentialBuilder()
-                .build()
-                .getTokenSync(
-                        new TokenRequestContext()
-                                .addScopes("https://ai.azure.com/.default")
-                )
-                .getToken();
+    @Value("${spring.ai.azure.openai.api-key}")
+    private String apimApiKey;
 
-        return WebClient.builder()
-                .baseUrl("")
-                .defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + token)
-                .defaultHeader("api-key", "")
-                .defaultHeader("desenvol", "true")
-                .defaultHeader("usuario", "")
-                .build();
-    }
+    @Value("${multigpt.apim.desenvol}")
+    private String apimDesenvol;
+
+    @Value("${multigpt.apim.usuario}")
+    private String apimUsuario;
 
     @Bean
     public AzureOpenAiChatOptions chatOptions() {
@@ -41,14 +32,13 @@ public class AzureConfig {
     @Bean
     AzureOpenAIClientBuilderCustomizer customizer() {
         return builder -> builder
+                .credential(new AzureKeyCredential(apimApiKey))
                 .addPolicy((context, next) -> {
-
                     context.getHttpRequest()
                             .getHeaders()
-                            .set("api-key", "")
-//                            .set("api-key", "")
-                            .set("desenvol", "true")
-                            .set("usuario", "");
+                            .set(HttpHeaderName.fromString("api-key"), apimApiKey)
+                            .set(HttpHeaderName.fromString("desenvol"), apimDesenvol)
+                            .set(HttpHeaderName.fromString("usuario"), apimUsuario);
 
                     return next.process();
                 });
