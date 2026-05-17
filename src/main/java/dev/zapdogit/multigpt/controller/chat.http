@@ -1,0 +1,8 @@
+###
+POST http://localhost:8080/api/chat/stream
+Content-Type: application/json
+
+{
+  "model": "gpt-4o",
+  "message": "como fazer cafe?"
+}

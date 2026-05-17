@@ -8,7 +8,6 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class AiConfig {
-
     @Bean
     public ChatClient chatClient(OpenAiChatModel openAiChatModel) {
         return ChatClient.create(openAiChatModel);
