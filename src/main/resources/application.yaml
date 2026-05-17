@@ -16,10 +16,12 @@ spring:
           format_sql: false
   # AI
   ai:
-    azure:
-      openai:
-        endpoint: ${AZURE_OPENAI_ENDPOINT:https://<nome-do-recurso>.openai.azure.com/}
-        api-key: ${APIM_API_KEY:<apim-api-key>}
+    openai:
+      api-key: ${APIM_API_KEY:<apim-api-key>}
+      base-url: ${AZURE_OPENAI_ENDPOINT:https://<nome-do-recurso>.openai.azure.com/}
+      chat:
+        completions-path: /deployments/gpt-4o/chat/completions?api-version=2025-01-01-preview
+#        completions-path: /chat/completions
 
 # Custom properties
 multigpt:
